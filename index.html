@@ -115,7 +115,7 @@ function finishSpeech(r,c,ended=false){
  let text=String(speechState?.final||'').trim();
  if(!speechWords(text).length){speechFail(r,c,'Nie rozpoznano pełnej wypowiedzi. Spróbuj ponownie lub sprawdź odpowiedź klasycznie.',ended);return;}
  cancelSpeech(true,ended);speechState={...c,status:'done',text,wasShown:c.wasShown};session.show=true;
- render();requestModalFlush();
+ render();if(speechMatches(c))playSentence(c.i,'answer');requestModalFlush();
 }
 function speechWatch(r,c,ms){
  clearTimeout(speechTimer);speechTimer=setTimeout(()=>{if(r!==speechRun)return;if(speechState?.final)finishSpeech(r,c);else speechFail(r,c,'Brak odpowiedzi z usługi mowy. Spróbuj ponownie lub użyj klasycznego Active Recall.');},ms);
