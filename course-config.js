@@ -7,7 +7,7 @@ const COURSE_DEFINITIONS=Object.freeze({
 const COURSE=COURSE_DEFINITIONS[window.APPDATA.course||'no'];
 if(!COURSE)throw Error('Nieznany kurs');
 const COURSE_REVISION=window.APPDATA.revision||'norsk-legacy-1201';
-const COURSE_LAYOUT=createCourseLayout(window.APPDATA.d.length,COURSE_REVISION==='norsk-legacy-1201');
-const PACK_COUNT=COURSE_LAYOUT.packCount,GROUP_COUNT=COURSE_LAYOUT.groupCount,packOf=COURSE_LAYOUT.packOf,packEnd=COURSE_LAYOUT.packEnd,groupEnd=COURSE_LAYOUT.groupEnd;
+const COURSE_LAYOUT=createCourseLayout(window.APPDATA.d.length,COURSE_REVISION==='norsk-legacy-1201',window.APPDATA.sections);
+const PACK_COUNT=COURSE_LAYOUT.packCount,GROUP_COUNT=COURSE_LAYOUT.groupCount,packOf=COURSE_LAYOUT.packOf,packEnd=COURSE_LAYOUT.packEnd,groupEnd=COURSE_LAYOUT.groupEnd,packStart=COURSE_LAYOUT.packStart,groupOfPack=COURSE_LAYOUT.groupOfPack,groupStart=COURSE_LAYOUT.groupStart,groupFirstPack=COURSE_LAYOUT.groupFirstPack,groupLastPack=COURSE_LAYOUT.groupLastPack,sectionOfGroup=COURSE_LAYOUT.sectionOfGroup,SECTIONS=COURSE_LAYOUT.sections,FOUNDATION_LENGTH=SECTIONS[0].count,FOUNDATION_GROUP_COUNT=SECTIONS[0].lastGroup;
 const DEV_MODE=new URL(location.href).searchParams.get('dev')==='1'; // Ephemeral local testing; never sync.
 const STORAGE_PREFIX=(DEV_MODE?'verbaking3.test.':'verbaking3.')+COURSE.id+'.'+COURSE_REVISION;
