@@ -5,7 +5,7 @@ function assembleVerbaKing(manifest, legacy, audioIndex, sources) {
   const course=prepareCourseDraft(manifest,legacy,lang),sets=sources[lang]||[];
   const merged=mergeWordDraft(course,legacy,...sets);
   course.w=merged.w;
-  const list=audioIndex[lang];
+  const list=Array.isArray(audioIndex[lang])?audioIndex[lang]:audioIndex[lang]?.a;
   if(!Array.isArray(list))throw Error('Missing audio index '+lang);
   const added=list.map(({f,from,segs})=>({f,from,segs}));
   course.a=[...course.a,...added];
