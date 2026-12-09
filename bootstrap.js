@@ -15,7 +15,7 @@
  }catch(e){
   const main=document.querySelector('#main');main.textContent='Nie można wczytać zweryfikowanego kursu. Sprawdź połączenie z internetem i odśwież aplikację. Twój postęp jest bezpieczny.';const back=document.createElement('a');back.href='?lang='+ (lang==='en'?'no':'en');back.textContent='Otwórz drugi kurs';back.className='btn secondary';main.append(back);console.error(e);return;
  }
- try{localStorage.setItem('verbaking3.language',lang)}catch(e){}
+ try{if(url.searchParams.get('dev')!=='1')localStorage.setItem('verbaking3.language',lang)}catch(e){}
  const load=src=>new Promise((resolve,reject)=>{let script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=reject;document.body.appendChild(script)});
  try{await load('course-config.js');await load('app.js')}catch(e){document.querySelector('#main').textContent='Nie udało się uruchomić aplikacji.';console.error(e)}
 })();
