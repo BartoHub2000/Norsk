@@ -15,7 +15,20 @@ await p.waitForFunction(()=>document.querySelector('#main')?.textContent.include
 assert((await p.locator('#main').innerText()).includes('Synchronizacja online'));
 const audio=await p.evaluate(async()=>{const a=window.APPDATA.a.find(x=>x.f.endsWith('.wav'));const b=await fetch(a.f);if(!b.ok)throw Error('audio HTTP '+b.status);const c=new AudioContext(),d=await c.decodeAudioData(await b.arrayBuffer());await c.close();return {duration:d.duration,end:a.segs.at(-1)[1]};});
 assert(audio.duration+.01>=audio.end);
-console.log(lang+' browser startup/settings/audio decode PASS');
+const snapshot=()=>p.evaluate(()=>JSON.stringify([S.s,S.u,S.wk,S.day,S.norsk20.logs]));
+const before=await snapshot();
+await p.locator('[data-act="auditopen"]').click();
+await p.waitForFunction(()=>document.querySelector('#main')?.textContent.includes('Kontrola audio'));
+const target=lang==='no'?351:1730;
+await p.locator('#audit-number').fill(String(target));
+await p.locator('[data-act="auditjump"]').click();
+assert((await p.locator('#main').innerText()).includes('Zdanie '+target+' /'));
+await p.locator('[data-act="auditplay"]').click();
+await p.waitForFunction(()=>document.querySelector('#main')?.textContent.includes('Odsłuch zakończony'),{},{timeout:25000});
+assert.equal(await snapshot(),before,'Audit changed learning progress');
+await p.locator('[data-act="go:settings"]').last().click();
+await p.waitForFunction(()=>document.querySelector('#main')?.textContent.includes('Język nauki'));
+console.log(lang+' browser startup/settings/audio decode and non-credit audit PASS');
 }
 assert.deepEqual(errors,[]);
 await ctx.close();
