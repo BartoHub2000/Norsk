@@ -9,5 +9,5 @@ if(!COURSE)throw Error('Nieznany kurs');
 const COURSE_REVISION=window.APPDATA.revision||'norsk-legacy-1201';
 const COURSE_LAYOUT=createCourseLayout(window.APPDATA.d.length,COURSE_REVISION==='norsk-legacy-1201');
 const PACK_COUNT=COURSE_LAYOUT.packCount,GROUP_COUNT=COURSE_LAYOUT.groupCount,packOf=COURSE_LAYOUT.packOf,packEnd=COURSE_LAYOUT.packEnd,groupEnd=COURSE_LAYOUT.groupEnd;
-const DEV_MODE=true; // No production cloud writes from this branch.
-const STORAGE_PREFIX='verbaking3.dev.'+COURSE.id+'.'+COURSE_REVISION;
+const DEV_MODE=false; // Validated course payloads; separate cloud course keys.
+const STORAGE_PREFIX='verbaking3.'+COURSE.id+'.'+COURSE_REVISION;
