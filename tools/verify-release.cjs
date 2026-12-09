@@ -28,6 +28,14 @@ for(const n of [1435,1730]){
  for(let g=0;g<a.groupCount;g++){assert.equal(a.groupStart(g),b.groupStart(g));assert.equal(a.groupEnd(g),b.groupEnd(g));}
  assert.equal(b.packStart(a.packCount),n);assert.equal(b.packEnd(a.packCount+1),n+17);assert.equal(b.packOf(n),a.packCount);
 }
-console.log('Append-only section layout PASS');
+const appendIsland=require('./append-island.cjs');
+for(const lang of ['no','en']){
+ const base=json('courses/'+lang+'/data.json');
+ const island={id:'synthetic-island',title:'Test',d:[['','Example.','','Przykład.']],w:[[['Example.','example','przykład','']]],a:[{f:'courses/'+lang+'/audio/a999999.wav',from:1,segs:[[0,1]]}]};
+ const result=appendIsland(base,island);assert.equal(result.d.length,base.d.length+1);assert.equal(result.a.at(-1).from,base.d.length+1);assert.equal(result.revision,base.revision);
+ assert.equal(JSON.stringify(result.d.slice(0,base.d.length)),JSON.stringify(base.d));assert.equal(JSON.stringify(result.w.slice(0,base.w.length)),JSON.stringify(base.w));assert.equal(JSON.stringify(result.a.slice(0,base.a.length)),JSON.stringify(base.a));
+ assert.throws(()=>appendIsland(result,island));
+}
+console.log('Append-only section layout and island assembly PASS');
 for(const p of ['icon-192.png','icon-512.png','apple-touch-icon.png','verbaking-logo.png',...Array.from({length:6},(_,i)=>'ranks-en/'+i+'.png')])assert(fs.existsSync(path.join(root,p)),p);
 console.log('Structural release preflight PASS. Browser, audio listening and live sync tests remain.');
