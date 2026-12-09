@@ -1,6 +1,6 @@
 {
-  "name": "Norsk",
-  "short_name": "Norsk",
+  "name": "VerbaKing",
+  "short_name": "VerbaKing",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
