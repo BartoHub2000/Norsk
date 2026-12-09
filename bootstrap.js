@@ -9,8 +9,9 @@
   if(!res.ok)throw Error('Brak zatwierdzonych danych kursu');
   const course=await res.json();if(course.course!==lang)throw Error('Nieprawidłowy język danych');
   validateReleaseCourse(course);
-  if(lang==='no'&&(course.d.length!==1435||legacy.d.slice(0,350).some((r,i)=>JSON.stringify(r)!==JSON.stringify(course.d[i])||JSON.stringify(legacy.w[i])!==JSON.stringify(course.w[i]))))throw Error('Chronione zdania różnią się od Norsk');
-  if(lang==='en'&&course.d.length!==1730)throw Error('Niepełny kurs angielski');
+  const expected=lang==='no'?1435:1730;const sectionLayout=createCourseLayout(course.d.length,false,course.sections);if(sectionLayout.sections[0].count!==expected||course.revision!==(lang==='no'?'verbaking-no-1435':'verbaking-en-1730'))throw Error('Nieprawidłowy fundament lub identyfikator zapisu');
+  if(lang==='no'&&(legacy.d.slice(0,350).some((r,i)=>JSON.stringify(r)!==JSON.stringify(course.d[i])||JSON.stringify(legacy.w[i])!==JSON.stringify(course.w[i]))))throw Error('Chronione zdania różnią się od Norsk');
+  
   window.APPDATA=course;
  }catch(e){
   const main=document.querySelector('#main');main.textContent='Nie można wczytać zweryfikowanego kursu. Sprawdź połączenie z internetem i odśwież aplikację. Twój postęp jest bezpieczny.';const back=document.createElement('a');back.href='?lang='+ (lang==='en'?'no':'en');back.textContent='Otwórz drugi kurs';back.className='btn secondary';main.append(back);console.error(e);return;
