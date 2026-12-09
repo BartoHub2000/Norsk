@@ -1,0 +1,5 @@
+# Bulk vocabulary review
+
+The bulk pass is a review aid, not finished dictionary content. Automatic candidates may contain incorrect senses or base forms. Do not publish or credit any automatic candidate. Source sentences are never replaced. The reference candidates use the Polish Wiktionary extraction by djstrong/PL-Wiktionary-To-Dictionary (https://github.com/djstrong/PL-Wiktionary-To-Dictionary); licensing/attribution must be addressed before using derived reference content for distribution. Curated analyses are kept separate. The Files spreadsheet text view truncates the first sheet to about 1,000 rows. The complete original workbooks and manifests remain the authoritative sources.
+
+The merge rejects automatic candidate records even when all fields are filled. A curated record must match the source sentence and cover all lexical surface tokens. No production release or cloud migration has been performed.

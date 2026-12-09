@@ -11,6 +11,10 @@ function mergeWordDraft(course, legacy, ...recordSets) {
  for(const records of recordSets)for(const [id,rec] of Object.entries(records)){
    const i=Number(id)-1;if(!Number.isInteger(i)||i<0||i>=course.d.length||norm(rec.sentence)!==norm(course.d[i][1])){errors.push({id,reason:'sentence mismatch'});continue;}
    if(course.course==='no'&&i<350)continue;
+   // Candidate records are not release vocabulary even if every field is populated.
+   if(!['curated-v1','curated-reviewed','protected-legacy','exact-legacy-match','mapped-legacy-hash-match'].includes(rec.source)||rec.flags?.length){errors.push({id,reason:'unreviewed vocabulary candidates'});continue;}
+   const surface=s=>s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+   if(!Array.isArray(rec.words)||surface(rec.sentence)!==surface(rec.words.map(w=>String(w?.[0]??'')).join(' '))){errors.push({id,reason:'surface coverage mismatch'});continue;}
    if(!Array.isArray(rec.words)||!rec.words.length||rec.words.some(w=>!Array.isArray(w)||w.length!==4||w.slice(0,3).some(s=>typeof s!=='string'||!s.trim())||typeof w[3]!=='string')){errors.push({id,reason:'invalid word data'});continue;}
    result[i]=rec.words;provenance[i]=rec.source||'curated';
  }
