@@ -1,0 +1,3 @@
+# Language data attribution
+
+The reviewed English vocabulary includes contextual adaptations of reference glosses from [PL-Wiktionary-To-Dictionary](https://github.com/djstrong/PL-Wiktionary-To-Dictionary) by djstrong, based on the [Polish Wiktionary](https://pl.wiktionary.org/) contributors' 2012 dump. The extractor's README identifies the data license as [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The reference glosses have been selected, corrected, combined and adapted to the example sentences. Those adapted dictionary entries and their staged reference data are available under CC BY-SA 3.0; this notice does not apply that license to the independently authored app code, graphics, audio or example sentences.
