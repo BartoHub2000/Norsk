@@ -18,7 +18,9 @@ jobs:
       - run: |
           for f in app.js bootstrap.js course-config.js course-import.js course-layout.js sw.js; do node --check "$f"; done
       - run: npm install --prefix /tmp/vk-test --no-save playwright@1.51.1
-      - run: /tmp/vk-test/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          if command -v google-chrome >/dev/null; then echo "VK_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"; else /tmp/vk-test/node_modules/.bin/playwright install --with-deps chromium; fi
       - run: |
           python3 -m http.server 8765 > /tmp/verbaking-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
           NODE_PATH=/tmp/vk-test/node_modules node tools/browser-smoke.cjs
