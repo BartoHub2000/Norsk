@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-(async()=>{const browser=await chromium.launch({headless:true});try{
+(async()=>{const browser=await chromium.launch({headless:true,...(process.env.VK_CHROME?{executablePath:process.env.VK_CHROME}: {})});try{
 const ctx=await browser.newContext({serviceWorkers:'allow'}),p=await ctx.newPage(),errors=[];
 p.on('pageerror',e=>errors.push(String(e)));
 for(const lang of ['no','en']){
@@ -8,7 +8,7 @@ await p.goto('http://127.0.0.1:8765/index.html?lang='+lang);
 await p.waitForFunction(()=>document.querySelector('#nav')?.textContent.includes('Nauka'));
 assert.equal(await p.evaluate(()=>window.APPDATA.course),lang);
 assert.equal(await p.evaluate(()=>window.APPDATA.d.length),lang==='no'?1435:1730);
-assert((await p.locator('#top').innerText()).includes('VerbaKing'));
+assert.equal((await p.locator('#top .brand').textContent()).replace(/\s+/g,''),'VerbaKing');
 await p.evaluate(()=>{document.querySelector('#overlay').innerHTML=''});
 await p.locator('[data-act="go:settings"]').click();
 await p.waitForFunction(()=>document.querySelector('#main')?.textContent.includes('Język nauki'));
