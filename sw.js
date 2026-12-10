@@ -1,5 +1,5 @@
 // VerbaKing 3.0: cache complete app shell and verified course data; audio on demand.
-const V='verbaking3-v6-'+self.registration.scope;
+const V='verbaking3-v7-'+self.registration.scope;
 const CORE=['index.html','app.css','app.js','data.js','course-layout.js','course-import.js','course-config.js','bootstrap.js','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','verbaking-logo.png','courses/no/data.json','courses/en/data.json',...Array.from({length:6},(_,i)=>'ranks/'+i+'.png'),...Array.from({length:6},(_,i)=>'ranks-en/'+i+'.png')];
 const absolute=u=>new URL(u,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(CORE.map(u=>new Request(absolute(u),{cache:'reload'})));await self.skipWaiting();})()));
